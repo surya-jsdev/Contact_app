@@ -29,7 +29,7 @@ function EditContact() {
 
   if (!contact) {
     return (
-      <main className="mx-auto my-8 grid w-[min(520px,calc(100%-32px))] justify-items-start gap-3">
+      <main className="mx-auto my-8 grid w-500px justify-items-start gap-3">
         <p>Contact not found.</p>
         <Link to="/">Back to contacts</Link>
       </main>
@@ -37,9 +37,9 @@ function EditContact() {
   }
 
   return (
-    <main className="mx-auto my-6 w-[min-500px]">
+    <main className="mx-auto my-6 w-500px">
       <Link className="mb-3.5 inline-block text-[#2455c7]" to={`/contact/${id}`}>Back to contact</Link>
-      <ContactForm editingContact={contact} />
+      <ContactForm />
     </main>
   );
 }

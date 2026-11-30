@@ -6,12 +6,11 @@ A responsive React contact manager for adding, searching, viewing, editing, dele
 
 https://contact-app-1-1oo8.onrender.com
 
-
 > Run the frontend and JSON server using the steps below. Add a deployed URL here once the app is hosted.
 
 ## Screenshots
 
-### Desktop View
+### Desktop View 
 
 ![Contact list desktop view](./screenshots/Contactbook_Desktop%20View.png)
 

@@ -1,18 +1,15 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
     addContact,
+    selectContactById,
     selectContacts,
     updateContact,
 } from "../features/contacts/contactsSlice";
 import { useToast } from "../customhooks/useToast";
-import type { Contact, ContactInput } from "../Api/contact";
+import type { ContactInput } from "../Api/contact";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-
-interface ContactFormProps {
-  editingContact?: Contact;
-}
 
 interface FormData {
   name: string;
@@ -23,10 +20,12 @@ interface FormData {
 
 type ValidationErrors = Partial<Record<keyof FormData, string>>;
 
-function ContactForm({ editingContact }: ContactFormProps) 
+function ContactForm()
 {
+    const { id } = useParams();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    const editingContact = useAppSelector((state) => selectContactById(state, id));
     const contacts = useAppSelector(selectContacts);
     const showToast = useToast();
     const [submitError, setSubmitError] = useState("");
@@ -137,20 +136,20 @@ function ContactForm({ editingContact }: ContactFormProps)
 
     return (
         <>
-            <div className="rounded-xl border border-[#e0e7f1] bg-white p-[18px_16px] shadow-[0_2px_8px_rgb(23_36_59_/_5%)]">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <form className="flex flex-col gap-3" onSubmit={handleSave} noValidate>
 
-                    <p className="mb-[2px] text-base font-bold">
+                    <p className="mb-0.5 text-base font-bold">
                         {editingContact ? "Edit Contact" : "Add Contact"}
                     </p>
-                    {submitError && <p className="mb-[2px] text-red-700" role="alert">{submitError}</p>}
+                    {submitError && <p className="mb-0.5 text-red-700" role="alert">{submitError}</p>}
 
-                    <div className="flex flex-col gap-[6px]">
+                    <div className="flex flex-col gap-1.5">
                         <label className="text-[0.85rem] text-[#56647a]" htmlFor="name">Name</label>
                         <input
                             id="name"
                             type="text"
-                            className={`min-h-[34px] w-full rounded-[7px] border bg-white px-[11px] py-[9px] text-[#17243b] placeholder:text-[#8a95a6] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.name ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
+                            className={`min-h-8.5 w-full rounded-[7px] border bg-white px-2.75 py-2. text-[#17243b] placeholder:text-[#8a95a6] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.name ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
                             placeholder="Fullname"
                             name="name"
                             value={formData.name}
@@ -161,12 +160,12 @@ function ContactForm({ editingContact }: ContactFormProps)
                         {validationErrors.name && <p id="name-error" className="text-sm text-red-700" role="alert">{validationErrors.name}</p>}
                     </div>
 
-                    <div className="flex flex-col gap-[6px]">
+                    <div className="flex flex-col gap-1.5">
                         <label className="text-[0.85rem] text-[#56647a]" htmlFor="phone">Phone</label>
                         <input
                             id="phone"
                             type="tel"
-                            className={`min-h-[34px] w-full rounded-[7px] border bg-white px-[11px] py-[9px] text-[#17243b] placeholder:text-[#8a95a6] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.phone ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
+                            className={`min-h-8.5 w-full rounded-[7px] border bg-white px-2.75 py-2. text-[#17243b] placeholder:text-[#8a95a6] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.phone ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
                             placeholder="+91"
                             name="phone"
                             value={formData.phone}
@@ -179,12 +178,12 @@ function ContactForm({ editingContact }: ContactFormProps)
                         {validationErrors.phone && <p id="phone-error" className="text-sm text-red-700" role="alert">{validationErrors.phone}</p>}
                     </div>
 
-                    <div className="flex flex-col gap-[6px]">
+                    <div className="flex flex-col gap-1.5">
                         <label className="text-[0.85rem] text-[#56647a]" htmlFor="email">Email</label>
                         <input
                             id="email"
                             type="email"
-                            className={`min-h-[34px] w-full rounded-[7px] border bg-white px-[11px] py-[9px] text-[#17243b] placeholder:text-[#8a95a6] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.email ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
+                            className={`min-h-8.5 w-full rounded-[7px] border bg-white px-2.75 py-2. text-[#17243b] placeholder:text-[#8a95a6] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.email ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
                             placeholder="name@gmail.com"
                             name="email"
                             value={formData.email}
@@ -195,10 +194,10 @@ function ContactForm({ editingContact }: ContactFormProps)
                         {validationErrors.email && <p id="email-error" className="text-sm text-red-700" role="alert">{validationErrors.email}</p>}
                     </div>
 
-                    <div className="flex flex-col gap-[6px]">
+                    <div className="flex flex-col gap-1.5">
                         <label className="text-[0.85rem] text-[#56647a]" htmlFor="group">Group</label>
                         <select
-                            className={`min-h-[34px] w-full rounded-[7px] border bg-white px-[11px] py-[9px] text-[#17243b] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.group ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
+                            className={`min-h-8.5 w-full rounded-[7px] border bg-white px-2.75 py-2. text-[#17243b] focus:outline-[3px] focus:outline-[#2861e8]/15 ${validationErrors.group ? "border-red-500 focus:border-red-500" : "border-[#d6deeb] focus:border-[#2861e8]"}`}
                             id="group"
                             name="group"
                             value={formData.group}
@@ -213,8 +212,8 @@ function ContactForm({ editingContact }: ContactFormProps)
                         {validationErrors.group && <p id="group-error" className="text-sm text-red-700" role="alert">{validationErrors.group}</p>}
                     </div>
 
-                    <div className="flex flex-col gap-[6px]">
-                        <button className="min-h-[34px] cursor-pointer rounded-[5px] border-0 bg-[#2861e8] p-[6px] text-white" type="submit">
+                    <div className="flex flex-col gap-1.5">
+                        <button className="min-h-8.5 cursor-pointer rounded-[5px] border-0 bg-[#2861e8] p-1.5 text-white" type="submit">
                             {editingContact
                                 ? "Update Contact"
                                 : "Save Contact"}
@@ -222,7 +221,7 @@ function ContactForm({ editingContact }: ContactFormProps)
 
                         {editingContact && (
                             <button
-                                className="min-h-[34px] cursor-pointer rounded-[5px] border-0 bg-[#2861e8] p-[6px] text-white"
+                                className="min-h-8.5 cursor-pointer rounded-[5px] border-0 bg-[#2861e8] p-1.5    text-white"
                                 type="button"
                                 onClick={() =>
                                     navigate(
