@@ -6,6 +6,7 @@ import {
   selectFavourites,
   toggleFavourite,
 } from "../features/contacts/contactsSlice";
+import { useToast } from "../customhooks/useToast";
 import type { Contact } from "../Api/contact";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 
@@ -16,6 +17,7 @@ interface ConatactCardProps {
 function ConatactCard({ favoritesOnly = false }: ConatactCardProps) {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const showToast = useToast();
   const contacts = useAppSelector(favoritesOnly ? selectFavourites : selectContacts);
   const displayedContacts = contacts.filter(
     (contact) =>
@@ -27,8 +29,13 @@ function ConatactCard({ favoritesOnly = false }: ConatactCardProps) {
     if (!id) {
       return;
     }
+    if (!window.confirm("Are you sure you want to delete this contact?")) {
+      return;
+    }
+
     try {
       await dispatch(deleteContact(id)).unwrap();
+      showToast("Contact deleted successfully.");
     } catch (error) {
       console.error("Failed to delete contact:", error);
     }
@@ -58,10 +65,10 @@ function ConatactCard({ favoritesOnly = false }: ConatactCardProps) {
             </div>
             <div className="col-[2/-1] row-start-1 flex min-w-0 flex-1 flex-col gap-1">
               <h2 className="flex items-center justify-between gap-2 text-[0.8125rem] font-bold">{contact.name}</h2>
-              <p className="text-[0.6875rem]  text-[#59677d] flex items-center gap-[6px]">
+              <p className="text-[0.6875rem]  text-[#59677d] flex items-center gap-1.5">
                 <PhoneIcon size={10} className=""/>+91 {contact.phone || contact.Phone}
               </p>
-              <p className="text-[0.6875rem]  text-[#59677d] flex items-center gap-[6px]">
+              <p className="text-[0.6875rem]  text-[#59677d] flex items-center gap-1.5">
                 <Mail size={10} /> {contact.email || contact.Email}
               </p>
               <p
@@ -72,9 +79,9 @@ function ConatactCard({ favoritesOnly = false }: ConatactCardProps) {
               </p>
             </div>
           </Link>
-          <div className="col-[2] row-[2] mt-[2px] flex gap-[6px]">
+          <div className="col-[2] row-[2] mt-[2px] flex gap-1.5">
             <button
-              className="inline-flex items-center gap-[3px] rounded-[5px] border-0 bg-[#edf2ff] px-2 py-[5px] text-[0.625rem] font-normal text-[#064df3] hover:brightness-[0.96]"
+              className="inline-flex items-center gap-1.5 rounded-[5px] border-0 bg-[#edf2ff] px-2 py-[5px] text-[0.625rem] font-normal text-[#064df3] hover:brightness-[0.96]"
               onClick={() =>
                 navigate(`/edit/${contact.id || contact._id}`)
               }
@@ -82,15 +89,15 @@ function ConatactCard({ favoritesOnly = false }: ConatactCardProps) {
               <Pencil size={10} /> Edit
             </button>
             <button
-              className="inline-flex items-center gap-[3px] rounded-[5px] border-0 bg-[#fff0f0] px-2 py-[5px] text-[0.625rem] font-bold text-[#eb040c] hover:brightness-[0.96]"
+              className="inline-flex items-center gap-1.5 rounded-[5px] border-0 bg-[#fff0f0] px-2 py-[5px] text-[0.625rem] font-bold text-[#eb040c] hover:brightness-[0.96]"
               onClick={() => handleDelete(contact.id || contact._id)}
             >
               <Trash size={10} /> Delete
             </button>
           </div>
-          <div className="col-[3] row-[2] flex gap-[6px]">
+          <div className="col-[3] row-[2] flex gap-1.5">
             <button
-              className={`inline-flex items-center gap-[3px] rounded-[5px] border-0 px-2 py-[5px] text-[0.625rem] font-normal hover:brightness-[0.96] ${contact.isFavorite === true || contact.isFavorite === "true" ? "bg-[#ffe9a8] text-[#805900]" : "bg-[#fff8df] text-[#9a6b00]"}`}
+              className={`inline-flex items-center gap-1.5 rounded-[5px] border-0 px-2 py-[5px] text-[0.625rem] font-normal hover:brightness-[0.96] ${contact.isFavorite === true || contact.isFavorite === "true" ? "bg-[#ffe9a8] text-[#805900]" : "bg-[#fff8df] text-[#9a6b00]"}`}
               type="button"
               aria-label={
                 contact.isFavorite

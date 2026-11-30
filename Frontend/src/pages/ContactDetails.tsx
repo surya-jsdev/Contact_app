@@ -5,12 +5,14 @@ import {
   selectContactError,
   selectContactStatus,
 } from "../features/contacts/contactsSlice";
+import { useToast } from "../customhooks/useToast";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 
 function ContactDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const showToast = useToast();
   const contact = useAppSelector((state) => selectContactById(state, id));
   const status = useAppSelector(selectContactStatus);
   const error = useAppSelector(selectContactError);
@@ -24,8 +26,13 @@ function ContactDetails() {
     if (!contactId) {
       return;
     }
+    if (!window.confirm(`Are you sure you want to delete ${contact.name}?`)) {
+      return;
+    }
+
     try {
       await dispatch(deleteContact(contactId)).unwrap();
+      showToast("Contact deleted successfully.");
       navigate("/");
     } catch (deleteError) {
       console.error("Error deleting contact:", deleteError);
